@@ -4,28 +4,26 @@ pipeline {
     SELENOID_PRESENT = "TRUE"
     SUT_LOCATION = "$WORKSPACE"
     SCRIPTS_FOLDER = "$WORKSPACE/.retorch/scripts"
-    EXEC_PATH = "$WORKSPACE/target/coverage"
-    JACOCO_ENABLED = "true"
   } // EndEnvironment
   options {
     disableConcurrentBuilds()
   } // EndPipOptions
   stages {
     stage('Clean Workspace') {
-        steps {
-            cleanWs()
-        } // EndStepsCleanWS
+      steps {
+        cleanWs()
+      } // EndStepsCleanWS
     } // EndStageCleanWS
     stage('Clone Project') {
-        steps {
-            checkout scm
-        } // EndStepsCloneProject
+      steps {
+        checkout scm
+      } // EndStepsCloneProject
     } // EndStageCloneProject
     stage('SETUP-Infrastructure') {
-        steps {
-            sh 'chmod +x -R $SCRIPTS_FOLDER'
-            sh '$SCRIPTS_FOLDER/coilifecycles/coi-setup.sh'
-        } // EndStepsSETUPINF
+      steps {
+        sh 'chmod +x -R $SCRIPTS_FOLDER'
+        sh '$SCRIPTS_FOLDER/coilifecycles/coi-setup.sh'
+      } // EndStepsSETUPINF
     } // EndStageSETUPInf
     stage('Stage 0') {
       failFast false
@@ -132,64 +130,30 @@ pipeline {
         }// EndStagetjobj
       } // End Parallel
     } // End Stage
-stage('TEARDOWN-Infrastructure') {
-      failFast false
+    stage('TEARDOWN-Infrastructure') {
       steps {
-          sh '$SCRIPTS_FOLDER/coilifecycles/coi-teardown.sh'
+        sh '$SCRIPTS_FOLDER/coilifecycles/coi-teardown.sh'
       } // EndStepsTearDownInf
-} // EndStageTearDown
-
-stage('PUBLISH COV REPORT') {
-      when { environment name: 'JACOCO_ENABLED', value: 'true' }
+    } // EndStageTearDown
+    stage('Usage-Profile') {
       steps {
-          sh '''
-            echo "Change directory to the coverage ones"
-            cd "$EXEC_PATH"
-            JACOCO_JAR="$EXEC_PATH/org.jacoco.cli-0.8.13-nodeps.jar"
-            if [ ! -f "$JACOCO_JAR" ]; then
-              echo "Jacoco CLI jar not found at $JACOCO_JAR, skipping report generation"
-              exit 0
-            fi
-            find "$EXEC_PATH" -type f -name "*.exec" > exec_files.txt
-            if [ ! -s exec_files.txt ]; then
-              echo "No .exec files found, skipping report generation"
-              exit 0
-            fi
-            echo "Merging exec files"
-            java -jar "$JACOCO_JAR" merge --destfile "$EXEC_PATH/merged.exec" $(cat exec_files.txt)
-            mkdir -p jacoco-report
-            echo "Generating HTML report"
-            java -jar "$JACOCO_JAR" report "$EXEC_PATH/merged.exec" \
-              --classfiles "$EXEC_PATH/classes" \
-              --sourcefiles "$WORKSPACE/coverage/code/java" \
-              --html ./jacoco-report \
-              --name FullCoverageReport
-            echo "Generating XML report"
-            java -jar "$JACOCO_JAR" report "$EXEC_PATH/merged.exec" \
-              --classfiles "$EXEC_PATH/classes" \
-              --sourcefiles "$WORKSPACE/coverage/code/java" \
-              --xml ./jacoco-report/coverage.xml \
-              --name FullCoverageReport
-          '''
-          publishHTML(
-              allowMissing: true,
-              alwaysLinkToLastBuild: true,
-              keepAll: false,
-              reportDir: "target/coverage/jacoco-report",
-              reportFiles: 'index.html',
-              reportName: 'FullCoverageReport'
-          )
-
-          archiveArtifacts artifacts: 'target/coverage/jacoco-report/coverage.xml', onlyIfSuccessful: true
-
-      }// EndStepsPublish
-}// EndStagePublish
-} // EndStagesPipeline
-post {
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          sh '$SCRIPTS_FOLDER/generateusageprofile.sh'
+        }
+      } // EndStepsUsageProfile
+    } // EndStageUsageProfile
+  } // EndStagesPipeline
+  post {
     always {
-        archiveArtifacts artifacts: 'artifacts/*.csv', onlyIfSuccessful: true
-        archiveArtifacts artifacts: 'target/testlogs/**/*.*', onlyIfSuccessful: false
-        archiveArtifacts artifacts: 'target/containerlogs/**/*.*', onlyIfSuccessful: false
+      catchError(buildResult: 'SUCCESS', stageResult: 'SUCCESS') {
+        sh '$SCRIPTS_FOLDER/collectdebug.sh'
+      }
+      archiveArtifacts artifacts: 'artifacts/*.csv', onlyIfSuccessful: true
+      archiveArtifacts artifacts: 'artifacts/usageprofile.html', allowEmptyArchive: true
+      publishHTML(target: [reportDir: 'target/usageprofile-report', reportFiles: 'usageprofile.html', reportName: 'RETORCH Usage Profile', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: true])
+      archiveArtifacts artifacts: 'target/coverage/jacoco-report/coverage.xml', allowEmptyArchive: true
+      publishHTML(target: [allowMissing: true, alwaysLinkToLastBuild: true, keepAll: false, reportDir: 'target/coverage/jacoco-report', reportFiles: 'index.html', reportName: 'FullCoverageReport'])
+      archiveArtifacts artifacts: 'artifacts/debug/**/*.*', onlyIfSuccessful: false
     }// EndAlways
-} // EndPostActions
+  } // EndPostActions
 } // EndPipeline
