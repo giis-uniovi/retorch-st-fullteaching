@@ -79,7 +79,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "course": {
     "hierarchyParent": [
@@ -107,7 +107,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "information": {
     "hierarchyParent": [
@@ -135,7 +135,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "files": {
     "hierarchyParent": [
@@ -163,7 +163,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "attenders": {
     "hierarchyParent": [
@@ -191,7 +191,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "loginservice": {
     "hierarchyParent": [
@@ -219,7 +219,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "session": {
     "hierarchyParent": [
@@ -247,7 +247,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "forum": {
     "hierarchyParent": [
@@ -275,7 +275,7 @@
         "quantity": 0.5
       }
     ],
-    "dockerImage": "database;mysql:5.7.21"
+    "dockerImage": "database;mysql:9.7.4"
   },
   "webserver": {
     "hierarchyParent": [],
