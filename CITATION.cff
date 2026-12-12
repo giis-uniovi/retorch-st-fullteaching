@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata. The system under test (sut/) has its own citation file for the original FullTeaching project."
+title: "RETORCH FullTeaching End-to-End Test Suite"
+type: software
+abstract: >-
+  End-to-end test suite of FullTeaching, an online teaching platform, used as a system under test and
+  as a demonstrator of the RETORCH framework. It contains a detached fork of FullTeaching, its
+  Selenium tests and the RETORCH orchestration artifacts that run them.
+authors:
+  - family-names: "Augusto"
+    given-names: "Cristian"
+    orcid: "https://orcid.org/0000-0001-6140-1375"
+  - family-names: "Morán"
+    given-names: "Jesús"
+    orcid: "https://orcid.org/0000-0002-7544-3901"
+  - family-names: "Bertolino"
+    given-names: "Antonia"
+    orcid: "https://orcid.org/0000-0001-8749-1356"
+  - family-names: "De la Riva"
+    given-names: "Claudio"
+    orcid: "https://orcid.org/0000-0001-5592-9683"
+  - family-names: "Tuya"
+    given-names: "Javier"
+    orcid: "https://orcid.org/0000-0002-1091-934X"
+repository-code: "https://github.com/giis-uniovi/retorch-st-fullteaching"
+url: "https://github.com/giis-uniovi/retorch-st-fullteaching"
+references:
+  - type: software
+    title: "RETORCH: Resource-aware End-to-End Test Orchestration Framework"
+    url: "https://github.com/giis-uniovi/retorch"
+    authors:
+      - family-names: "Augusto"
+        given-names: "Cristian"
+      - family-names: "Morán"
+        given-names: "Jesús"
+      - family-names: "Bertolino"
+        given-names: "Antonia"
+      - family-names: "De la Riva"
+        given-names: "Claudio"
+      - family-names: "Tuya"
+        given-names: "Javier"
+  - type: software
+    title: "FullTeaching: an e-learning demo application built on OpenVidu"
+    url: "https://github.com/OpenVidu/full-teaching"
+    license: Apache-2.0
+    authors:
+      - family-names: "Fuente Pérez"
+        given-names: "Pablo"
+      - family-names: "Gallego"
+        given-names: "Micael"
+keywords:
+  - end-to-end testing
+  - test orchestration
+  - RETORCH
+  - FullTeaching
+  - Selenium
