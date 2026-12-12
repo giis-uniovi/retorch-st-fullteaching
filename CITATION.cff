@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata. The system under test (sut/) has its own citation file for the original FullTeaching project."
-title: "RETORCH FullTeaching End-to-End Test Suite"
+title: "RETORCH FullTeaching demonstrator"
 type: software
 abstract: >-
-  End-to-end test suite of FullTeaching, an online teaching platform, used as a system under test and
-  as a demonstrator of the RETORCH framework. It contains a detached fork of FullTeaching, its
-  Selenium tests and the RETORCH orchestration artifacts that run them.
+  RETORCH FullTeaching demonstrator: the end-to-end test suite of FullTeaching, an online teaching
+  platform, used as a system under test and as a demonstrator of the RETORCH framework. It contains a
+  detached fork of FullTeaching, its Selenium tests and the RETORCH orchestration artifacts that run them.
 authors:
   - family-names: "Augusto"
     given-names: "Cristian"
