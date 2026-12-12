@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the original FullTeaching project using these metadata."
+title: "FullTeaching: an e-learning demo application built on OpenVidu"
+type: software
+authors:
+  - family-names: "Fuente Pérez"
+    given-names: "Pablo"
+  - family-names: "Gallego"
+    given-names: "Micael"
+repository-code: "https://github.com/OpenVidu/full-teaching"
+license: Apache-2.0
+abstract: >-
+  FullTeaching is an educational web application that makes online classes easy for teachers and
+  students: courses, scheduled video classes (built on OpenVidu), forums, files and attendance management.
+  This directory holds a detached fork of the original project, used as a system under test and as a
+  demonstrator of the RETORCH framework.
+keywords:
+  - e-learning
+  - video conference
+  - OpenVidu
+  - web application
