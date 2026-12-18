@@ -1,5 +1,5 @@
 # Stage 1: Build Angular frontend
-FROM node:22-alpine AS frontend-build
+FROM node:26-alpine AS frontend-build
 WORKDIR /app
 COPY src/main/angular/package.json src/main/angular/package-lock.json ./
 RUN npm ci

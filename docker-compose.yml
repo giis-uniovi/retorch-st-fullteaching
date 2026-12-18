@@ -1,7 +1,7 @@
 services:
   full-teaching-mysql:
     container_name: full-teaching-mysql-${TJOB_NAME}
-    image: mysql:5.7.21
+    image: mysql:9.7.4
     init: true
     environment:
       - MYSQL_ROOT_PASSWORD=pass

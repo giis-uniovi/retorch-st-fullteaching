@@ -17,7 +17,7 @@ jobs:
       statuses: write
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:9.7.4
         env:
           MYSQL_ROOT_PASSWORD: pass
           MYSQL_DATABASE: full_teaching
