@@ -34,7 +34,7 @@
     "stage" : 1,
     "resources" : [ "executor", "information", "loginservice", "openvidumock", "webbrowser", "webserver" ],
     "tests" : [ "FullTeachingEndToEndRESTTests#courseInfoRestOperations" ],
-    "predecessors" : [ "tjobd" ]
+    "predecessors" : [ "tjoba" ]
   }, {
     "id" : "tjobg",
     "stage" : 1,
@@ -46,13 +46,13 @@
     "stage" : 1,
     "resources" : [ "executor", "loginservice", "openvidu", "session", "webbrowser", "webserver" ],
     "tests" : [ "FullTeachingTestEndToEndVideoSessionTests#oneToOneVideoAudioSessionChrome", "FullTeachingLoggedVideoSessionTests#sessionTest" ],
-    "predecessors" : [ "tjobb" ]
+    "predecessors" : [ "tjoba", "tjobd" ]
   }, {
     "id" : "tjobi",
     "stage" : 1,
     "resources" : [ "executor", "loginservice", "openvidumock", "session", "webbrowser", "webserver" ],
     "tests" : [ "FullTeachingEndToEndRESTTests#sessionRestOperations" ],
-    "predecessors" : [ "tjobe" ]
+    "predecessors" : [ "tjoba" ]
   }, {
     "id" : "tjobj",
     "stage" : 2,
