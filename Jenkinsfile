@@ -161,26 +161,21 @@ stage('PUBLISH COV REPORT') {
             echo "Generating HTML report"
             java -jar "$JACOCO_JAR" report "$EXEC_PATH/merged.exec" \
               --classfiles "$EXEC_PATH/classes" \
-              --sourcefiles "$WORKSPACE/coverage/code/java" \
+              --sourcefiles "$WORKSPACE/sut/src/main/java" \
               --html ./jacoco-report \
               --name FullCoverageReport
             echo "Generating XML report"
             java -jar "$JACOCO_JAR" report "$EXEC_PATH/merged.exec" \
               --classfiles "$EXEC_PATH/classes" \
-              --sourcefiles "$WORKSPACE/coverage/code/java" \
+              --sourcefiles "$WORKSPACE/sut/src/main/java" \
               --xml ./jacoco-report/coverage.xml \
               --name FullCoverageReport
           '''
-          publishHTML(
-              allowMissing: true,
-              alwaysLinkToLastBuild: true,
-              keepAll: false,
-              reportDir: "target/coverage/jacoco-report",
-              reportFiles: 'index.html',
-              reportName: 'FullCoverageReport'
+          recordCoverage(
+              tools: [[parser: 'JACOCO', pattern: 'target/coverage/jacoco-report/coverage.xml']],
+              sourceDirectories: [[path: 'sut/src/main/java']]
           )
-
-          archiveArtifacts artifacts: 'target/coverage/jacoco-report/coverage.xml', onlyIfSuccessful: true
+          archiveArtifacts artifacts: 'target/coverage/jacoco-report/**', allowEmptyArchive: true
 
       }// EndStepsPublish
 }// EndStagePublish
